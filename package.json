@@ -1,6 +1,6 @@
 {
   "name": "property-date-format",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Obsidian plugin: your own date format in Properties",
   "main": "main.js",
   "scripts": {

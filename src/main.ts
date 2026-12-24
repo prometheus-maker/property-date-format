@@ -83,11 +83,21 @@ export default class PropertyDateFormat extends Plugin {
 			}
 			redraw();
 		};
+		let skipBlurCommit = false;
 		text.addEventListener("keydown", (e) => {
-			if (e.key === "Enter") { e.preventDefault(); commit(); text.blur(); }
-			if (e.key === "Escape") { text.removeClass("pdf-bad"); text.blur(); redraw(); }
+			if (e.key === "Enter") { e.preventDefault(); commit(); skipBlurCommit = true; text.blur(); }
+			if (e.key === "Escape") {
+				// Cancel: blurring must not save what was typed, and the field goes back to the stored value.
+				skipBlurCommit = true;
+				text.removeClass("pdf-bad");
+				text.blur();
+				redraw();
+			}
 		});
-		text.addEventListener("blur", commit);
+		text.addEventListener("blur", () => {
+			if (skipBlurCommit) { skipBlurCommit = false; return; }
+			commit();
+		});
 		native.addEventListener("change", () => {
 			redraw();
 			// A date picked in the calendar: Obsidian only saves the property when its input loses focus.

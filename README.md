@@ -1,7 +1,7 @@
 # Property Date Format
 
-Obsidian shows dates in Properties the way your operating system's language says. If your system is in US English
-and you think in `DD.MM.YYYY`, you get `03/09/2026, 02:05 PM` and there is no setting to change it. The
+Obsidian shows date properties in your operating system's language, and there is no setting to change the date
+format: if your system is in US English and you think in `DD.MM.YYYY`, you get `03/09/2026, 02:05 PM`. The
 [forum request](https://forum.obsidian.md/t/64139) for one has been open since 2023.
 
 This plugin adds that setting.
